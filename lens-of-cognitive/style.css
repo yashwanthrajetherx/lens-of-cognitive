@@ -1,0 +1,201 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #666666;
+  --card: #f5f5f5;
+  --accent: #4f46e5;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0b0f;
+  --text: #f2f2f2;
+  --muted: #9a9a9a;
+  --card: #16161d;
+  --accent: #818cf8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ---------- header ---------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+}
+.logo { font-weight: 600; letter-spacing: 0.04em; }
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--muted);
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* ---------- hero ---------- */
+.hero { text-align: center; padding: 100px 20px 60px; }
+.hero h1 { font-size: clamp(2rem, 6vw, 4rem); }
+.hero p { color: var(--muted); margin-top: 16px; }
+
+/* ---------- cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  padding: 28px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-color: var(--accent);
+  outline: none;
+}
+.card h3 { margin-bottom: 8px; }
+.card p { color: var(--muted); }
+.count {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* ---------- side panel ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  z-index: 50;
+}
+.overlay.open { opacity: 1; pointer-events: auto; }
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(480px, 100%);
+  background: var(--bg);
+  border-left: 1px solid var(--card);
+  padding: 40px 32px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s;
+  z-index: 60;
+}
+.panel.open { transform: translateX(0); }
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.panel h2 { font-size: 1.8rem; margin-bottom: 12px; }
+.about { color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filter {
+  background: none;
+  border: 1px solid var(--muted);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.filter.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.resource-list { list-style: none; }
+.resource-list li {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise 0.5s forwards;
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+.resource-list a {
+  display: block;
+  padding: 16px;
+  margin-bottom: 10px;
+  background: var(--card);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.resource-list a:hover { transform: translateX(6px); border-color: var(--accent); }
+
+.tag {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.level { color: var(--muted); }
+
+/* ---------- dark-mode cinematic canvas ---------- */
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #05050a;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#fx.active { opacity: 1; }
+
+/* ---------- link to the Neuron Lab ---------- */
+.nav-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-left: auto;
+  margin-right: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  transition: background 0.3s, color 0.3s;
+}
+.nav-link:hover { background: var(--accent); color: #fff; }

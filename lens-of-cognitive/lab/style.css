@@ -1,0 +1,666 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #090b18;
+    --glass: rgba(255, 255, 255, 0.055);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #f2f2ff;
+    --muted: #9b9db8;
+    --violet: #a88bff;
+    --blue: #73b9ff;
+    --cyan: #6ce9e1;
+    --pink: #ff83c8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 10% 10%, #20204b 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 70%, #142d42 0%, transparent 35%),
+        var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.17;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    background: var(--violet);
+    top: 10%;
+    left: -150px;
+}
+
+.glow-two {
+    background: var(--cyan);
+    bottom: 0;
+    right: -150px;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 19px;
+}
+
+.logo span {
+    color: var(--violet);
+}
+
+.status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.hero {
+    max-width: 750px;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 13px;
+}
+
+h1, h2 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--violet), var(--blue), var(--cyan));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 650px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.lab-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.glass-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 27px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.18);
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.glass-card:hover {
+    border-color: rgba(168,139,255,0.35);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.mathematics h2 {
+    font-size: 21px;
+}
+
+.icon {
+    font-size: 23px;
+    color: var(--violet);
+}
+
+.control-group {
+    margin-bottom: 26px;
+}
+
+.control-group label,
+.activation-control label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.control-group label span {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--violet);
+    cursor: pointer;
+}
+
+.activation-control {
+    margin-top: 30px;
+}
+
+.activation-control label {
+    display: block;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #191b32;
+    color: white;
+    outline: none;
+}
+
+.reset-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: 1px solid rgba(168,139,255,0.4);
+    border-radius: 12px;
+    color: var(--text);
+    background: rgba(168,139,255,0.12);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset-button:hover {
+    background: rgba(168,139,255,0.25);
+    transform: translateY(-2px);
+}
+
+.right-column {
+    display: grid;
+    gap: 20px;
+}
+
+.live-badge {
+    color: var(--cyan);
+    border: 1px solid rgba(108,233,225,0.3);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.neuron-diagram {
+    min-height: 190px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.node {
+    min-width: 85px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.055);
+    border-radius: 13px;
+    text-align: center;
+}
+
+.node span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.node strong {
+    font-size: 17px;
+    color: var(--blue);
+}
+
+.connection-column {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    flex: 1;
+}
+
+.connection {
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+    position: relative;
+    min-width: 20px;
+}
+
+.connection span {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -22px;
+    font-size: 10px;
+    color: var(--violet);
+    white-space: nowrap;
+}
+
+.neuron-node {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    border: 1px solid rgba(168,139,255,0.6);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,139,255,0.25), rgba(168,139,255,0.04));
+    box-shadow: 0 0 35px rgba(168,139,255,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.neuron-node span,
+.neuron-node small {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.neuron-node strong {
+    font-size: 34px;
+    color: var(--violet);
+}
+
+.output-connection {
+    height: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--cyan));
+    flex: 0.4;
+    min-width: 10px;
+}
+
+.output-node strong {
+    color: var(--cyan);
+}
+
+.neuron-note {
+    margin-top: 25px;
+    padding: 14px;
+    background: rgba(108,233,225,0.06);
+    border-left: 2px solid var(--cyan);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.result-card {
+    background: linear-gradient(120deg, rgba(168,139,255,0.12), rgba(108,233,225,0.06));
+}
+
+.result-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin: 8px 0 15px;
+}
+
+.result-track {
+    height: 7px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.result-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--violet), var(--cyan));
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#resultMessage {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.mathematics h2 {
+    margin-bottom: 20px;
+}
+
+.calculation-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.calculation-row strong {
+    color: var(--text);
+}
+
+.calculation-row.total {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.calculation-row.total strong {
+    color: var(--cyan);
+}
+
+.formula {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--violet);
+    background: rgba(168,139,255,0.08);
+    font-size: 12px;
+}
+
+.learning-note {
+    margin-top: 35px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.025);
+}
+
+.learning-note h2 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.learning-note p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+    max-width: 750px;
+}
+
+footer {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+footer span:first-child {
+    color: var(--violet);
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+@media (max-width: 850px) {
+    .lab-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .neuron-diagram {
+        gap: 5px;
+    }
+
+    .node {
+        min-width: 70px;
+    }
+
+    .neuron-node {
+        width: 85px;
+        height: 85px;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 40px 15px;
+    }
+
+    .glass-card {
+        padding: 20px;
+    }
+
+    .navbar {
+        padding: 20px 15px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .neuron-diagram {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .connection-column {
+        min-width: 30px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+/* IMAGE UPLOAD LAB */
+
+.image-lab {
+    margin-bottom: 28px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.035);
+}
+
+.upload-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0 18px;
+    line-height: 1.6;
+}
+
+.upload-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: rgba(168,139,255,0.15);
+    border: 1px solid rgba(168,139,255,0.4);
+    color: var(--text);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-button:hover {
+    background: rgba(168,139,255,0.3);
+    transform: translateY(-2px);
+}
+
+.image-preview {
+    margin-top: 20px;
+    min-height: 130px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.image-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+#imageStatus {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* ANIMATED NEURON */
+
+.neuron-node {
+    animation: neuronPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes neuronPulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(168,139,255,0.15);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(168,139,255,0.55);
+        transform: scale(1.06);
+    }
+}
+
+/* FLOWING SIGNALS */
+
+.connection,
+.output-connection {
+    position: relative;
+    overflow: hidden;
+}
+
+.connection::after,
+.output-connection::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 35%;
+    top: 0;
+    left: -40%;
+    background: white;
+    box-shadow: 0 0 12px var(--cyan);
+    animation: signalFlow 2s linear infinite;
+}
+
+.connection:nth-child(2)::after {
+    animation-delay: 0.8s;
+}
+
+.output-connection::after {
+    animation-delay: 1.3s;
+}
+
+@keyframes signalFlow {
+    from {
+        left: -40%;
+    }
+
+    to {
+        left: 110%;
+    }
+}
+
+/* OUTPUT ANIMATION */
+
+.result-number {
+    transition: transform 0.25s ease;
+}
+
+.result-number.updated {
+    transform: scale(1.08);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .neuron-node,
+    .connection::after,
+    .output-connection::after {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* LINK BACK TO THE TOPICS SITE */
+
+.back-link {
+    color: var(--violet);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 16px;
+    border: 1px solid rgba(168,139,255,0.4);
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    background: rgba(168,139,255,0.25);
+    transform: translateY(-2px);
+}

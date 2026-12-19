@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lens of Cognitive</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <header class="nav">
+    <span class="logo">Lens of Cognitive</span>
+    <a href="lab/index.html" class="nav-link">Neuron Lab →</a>
+    <button id="theme-toggle" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>See how machines learn.</h1>
+      <p>AI, ML, Deep Learning, Neural Networks, NLP and LLMs, explained visually.</p>
+    </section>
+    <section id="topics" class="grid"></section>
+  </main>
+
+  <div id="overlay" class="overlay"></div>
+  <aside id="panel" class="panel" aria-hidden="true">
+    <button id="close-panel" class="close" aria-label="Close">✕</button>
+    <h2 id="panel-title"></h2>
+    <p id="panel-about" class="about"></p>
+    <div id="filters" class="filters"></div>
+    <ul id="resource-list" class="resource-list"></ul>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

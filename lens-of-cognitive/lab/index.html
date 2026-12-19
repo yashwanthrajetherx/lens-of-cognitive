@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lens of Cognitive | Neuron Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="navbar">
+        <div class="logo">LENS <span>OF COGNITIVE</span></div>
+        <a href="../index.html" class="back-link">← Back to Topics</a>
+        <div class="status"><span class="status-dot"></span> Interactive Lab</div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">ARTIFICIAL INTELLIGENCE × NEUROSCIENCE</p>
+            <h1> Traverse the<span> Neural Network</span></h1>
+            <p class="hero-description">
+                Discover how artificial neurons process information.
+                Adjust inputs, weights and bias to understand the numericals
+                behind a simple artificial neuron.
+            </p>
+        </section>
+
+        <section class="lab-layout">
+
+            <div class="glass-card controls">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">TASK 01</p>
+                        <h2>Neuron Controls</h2>
+                    </div>
+                    <span class="icon">⚙</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="input1">Input 1 <span id="input1Value">0.8</span></label>
+                    <input type="range" id="input1" min="0" max="1" step="0.1" value="0.8">
+                </div>
+
+                <div class="control-group">
+                    <label for="weight1">Weight 1 <span id="weight1Value">0.5</span></label>
+                    <input type="range" id="weight1" min="-1" max="1" step="0.1" value="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label for="input2">Input 2 <span id="input2Value">0.4</span></label>
+                    <input type="range" id="input2" min="0" max="1" step="0.1" value="0.4">
+                </div>
+
+                <div class="control-group">
+                    <label for="weight2">Weight 2 <span id="weight2Value">0.7</span></label>
+                    <input type="range" id="weight2" min="-1" max="1" step="0.1" value="0.7">
+                </div>
+
+                <div class="control-group">
+                    <label for="bias">Bias <span id="biasValue">0.1</span></label>
+                    <input type="range" id="bias" min="-1" max="1" step="0.1" value="0.1">
+                </div>
+
+                <div class="activation-control">
+                    <label for="activation">Activation Function</label>
+                    <select id="activation">
+                        <option value="relu">ReLU</option>
+                        <option value="sigmoid">Sigmoid</option>
+                        <option value="tanh">Tanh</option>
+                    </select>
+                </div>
+
+                <button id="resetBtn" class="reset-button">↺ Reset Experiment</button>
+            </div>
+
+            <div class="right-column">
+
+                <div class="glass-card visualization">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">NEURAL ARCHITECTURE</p>
+                            <h2>Inside the Neuron</h2>
+                        </div>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+                    <div class="image-lab">
+    <p class="eyebrow">IMAGE INPUT EXPERIMENT</p>
+    <h2>Upload an Image</h2>
+    <p class="upload-description">
+        Explore how an image can be converted into numerical inputs.
+    </p>
+
+    <label for="imageUpload" class="upload-button">
+        ＋ Choose Image
+    </label>
+
+    <input type="file" id="imageUpload" accept="image/*" hidden>
+
+    <div class="image-preview" id="imagePreview">
+        <span>Your image preview will appear here</span>
+    </div>
+
+    <p id="imageStatus" aria-live="polite">
+        Waiting for an image...
+    </p>
+</div>
+
+                    <div class="neuron-diagram">
+                        <div class="input-column">
+                            <div class="node input-node">
+                                <span>Input 1</span>
+                                <strong id="diagramInput1">0.8</strong>
+                            </div>
+                            <div class="node input-node">
+                                <span>Input 2</span>
+                                <strong id="diagramInput2">0.4</strong>
+                            </div>
+                        </div>
+
+                        <div class="connection-column">
+                            <div class="connection">
+                                <span id="diagramWeight1">w₁ = 0.5</span>
+                            </div>
+                            <div class="connection">
+                                <span id="diagramWeight2">w₂ = 0.7</span>
+                            </div>
+                        </div>
+
+                        <div class="neuron-node">
+                            <span>ARTIFICIAL</span>
+                            <strong>Σ</strong>
+                            <small>NEURON</small>
+                        </div>
+
+                        <div class="output-connection"></div>
+
+                        <div class="node output-node">
+                            <span>Output</span>
+                            <strong id="diagramOutput">0.78</strong>
+                        </div>
+                    </div>
+
+                    <div class="neuron-note">
+                        Inputs are multiplied by their weights, added together
+                        with bias, and passed through an activation function.
+                    </div>
+                </div>
+
+                <div class="glass-card result-card">
+                    <p class="eyebrow">NEURON OUTPUT</p>
+                    <div class="result-number" id="output">0.78</div>
+                    <div class="result-track">
+                        <div class="result-fill" id="outputBar"></div>
+                    </div>
+                    <p id="resultMessage">The neuron is producing a positive output.</p>
+                </div>
+
+                <div class="glass-card mathematics">
+                    <p class="eyebrow">MATHEMATICAL BREAKDOWN</p>
+                    <h2>How was it calculated?</h2>
+
+                    <div class="calculation-row">
+                        <span>Input 1 × Weight 1</span>
+                        <strong id="contribution1">0.40</strong>
+                    </div>
+
+                    <div class="calculation-row">
+                        <span>Input 2 × Weight 2</span>
+                        <strong id="contribution2">0.28</strong>
+                    </div>
+
+                    <div class="calculation-row">
+                        <span>Bias</span>
+                        <strong id="biasResult">0.10</strong>
+                    </div>
+
+                    <div class="calculation-row total">
+                        <span>Weighted Sum (z)</span>
+                        <strong id="weightedSum">0.78</strong>
+                    </div>
+
+                    <div class="formula">
+                        Output = Activation (x₁w₁ + x₂w₂ + b)
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="learning-note">
+            <p class="eyebrow">LEARNING NOTE</p>
+            <h2>A small mathematical model. A big idea.</h2>
+            <p>
+                This is a simplified artificial neuron simulator.
+                It demonstrates how inputs, weights, bias and activation
+                functions work together. It is not a trained neural network.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <span>LENS OF COGNITIVE</span>
+        <span>Exploring intelligence, one neuron at a time.</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
